@@ -10,12 +10,12 @@ type Props = {
 };
 
 export function Panel({ selection, onClose, onStep }: Props) {
-  if (!selection || selection.kind === "services") return null;
+  if (!selection) return null;
   return <PanelView selection={selection} onClose={onClose} onStep={onStep} />;
 }
 
 /** Montado enquanto houver algo aberto; trocar de projeto não remonta, só troca o conteúdo. */
-function PanelView({ selection, onClose, onStep }: Props & { selection: Exclude<Selection, null | { kind: "services" }> }) {
+function PanelView({ selection, onClose, onStep }: Props & { selection: NonNullable<Selection> }) {
   const { t } = useLang();
   const ref = useRef<HTMLElement>(null);
   const project = selection.kind === "project" ? projects.find((p) => p.id === selection.id) : undefined;

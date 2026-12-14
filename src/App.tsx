@@ -3,7 +3,6 @@ import Galaxy from "./components/Galaxy";
 import { Hud } from "./components/Hud";
 import { Panel } from "./components/Panel";
 import { SceneBoundary } from "./components/SceneBoundary";
-import { Services } from "./components/Services";
 import { projects } from "./data/portfolio";
 import { useLang } from "./i18n";
 import { LOW_END, QUALITY, budgetDpr } from "./quality";
@@ -13,8 +12,6 @@ import { INTRO_DURATION, skipIntro, startIntro } from "./scene/sim";
 
 // A cena (three.js, R3F, drei) é a maior parte do JS: vai num chunk separado e baixa
 // enquanto o overlay da abertura, que é HTML/CSS puro, já está na tela.
-const SERVICES_HASH = "#servicos";
-
 const SolarSystem = lazy(() => import("./scene/SolarSystem"));
 
 type Phase = "title" | "reveal" | "ready";
@@ -131,30 +128,9 @@ export function App() {
     (next: Selection) => {
       setSelection(next);
       clearHover();
-      // Rota Serviços vive na URL (#servicos): dá para mandar o link e o "voltar" fecha.
-      const onServices = window.location.hash === SERVICES_HASH;
-      if (next?.kind === "services" && !onServices) window.history.pushState(null, "", SERVICES_HASH);
-      if (next?.kind !== "services" && onServices) {
-        window.history.replaceState(null, "", window.location.pathname + window.location.search);
-      }
     },
     [clearHover],
   );
-
-  // Link direto para #servicos: abre a rota assim que a abertura termina.
-  useEffect(() => {
-    if (phase === "ready" && window.location.hash === SERVICES_HASH) setSelection({ kind: "services" });
-  }, [phase]);
-
-  // Voltar/avançar do navegador abre e fecha a rota.
-  useEffect(() => {
-    const onPop = () =>
-      setSelection((current) =>
-        window.location.hash === SERVICES_HASH ? { kind: "services" } : current?.kind === "services" ? null : current,
-      );
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
 
   const step = useCallback(
     (delta: number) => {
@@ -213,7 +189,7 @@ export function App() {
         )}
       </div>
 
-      <div className={`layer layer--scene${selection?.kind === "services" ? " layer--receded" : ""}`}>
+      <div className="layer layer--scene">
         <SceneBoundary onError={() => setSceneReady(true)}>
           <Suspense fallback={null}>
             <SolarSystem
@@ -231,7 +207,6 @@ export function App() {
       </div>
 
       {/* Montado desde o início, invisível e pausado até a abertura terminar (pré-carregamento). */}
-      <Services open={selection?.kind === "services"} onClose={() => select(null)} />
       <Hud waiting={phase !== "ready"} selection={selection} hovered={hovered} onHover={setHovered} onSelect={select} />
       <Panel selection={selection} onClose={() => select(null)} onStep={step} />
     </>
