@@ -62,9 +62,7 @@
 
       body {
         margin: 0;
-        background:
-          radial-gradient(60rem 30rem at 85% -10%, rgba(255, 179, 107, 0.1), transparent 60%),
-          var(--bg);
+        background: var(--bg);
         color: var(--fg);
         font-family: var(--font);
         line-height: 1.6;
@@ -73,6 +71,19 @@
 
       a {
         color: inherit;
+      }
+
+      /* Céu de estrelas (src/servicos.tsx), fixo atrás do conteúdo. */
+      .sky {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
       }
 
       :focus-visible {
@@ -223,9 +234,10 @@
       }
 
       .card {
-        background: var(--card);
+        background: rgba(8, 9, 14, 0.6);
         border: 1px solid var(--line);
         border-radius: 1rem;
+        backdrop-filter: blur(6px);
         padding: 1.5rem;
       }
 
@@ -324,6 +336,7 @@
       }
 
       .format {
+        background: rgba(8, 9, 14, 0.6);
         border: 1px solid var(--line);
         border-radius: 0.75rem;
         padding: 1rem 1.25rem;
@@ -388,6 +401,8 @@
     </style>
   </head>
   <body>
+    <div id="sky" class="sky" aria-hidden="true"></div>
+    <div class="page">
     <header class="wrap top">
       <a class="brand" href="../">
         <span class="brand__name">Michel Zulszeski</span>
@@ -533,5 +548,7 @@
         <a href="https://www.linkedin.com/in/michel-zulszeski" target="_blank" rel="noreferrer">LinkedIn</a>
       </nav>
     </footer>
+    </div>
+    <script type="module" src="../src/servicos.tsx"></script>
   </body>
 </html>
