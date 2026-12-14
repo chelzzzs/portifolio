@@ -193,14 +193,6 @@ a {
   background: rgba(255, 255, 255, 0.06);
 }
 
-.nav__link--accent {
-  color: #ffb36b;
-}
-
-.nav__link--accent:hover {
-  color: #ffc48c;
-}
-
 /* Seletor de idioma: PT | EN, separado dos links por uma linha fina. */
 .lang {
   display: flex;

@@ -56,10 +56,6 @@ export function Hud({ waiting, selection, hovered, onHover, onSelect }: Props) {
           >
             {t(UI.about)}
           </button>
-          {/* Página estática de oferta (public/servicos/): leve, indexável, enviável por link. */}
-          <a className="nav__link nav__link--accent" href="servicos/" lang="pt-BR">
-            {t(UI.services)}
-          </a>
           {profile.links.map((link) => (
             <a key={link.href} className="nav__link nav__link--secondary" href={link.href} target="_blank" rel="noreferrer">
               {link.label}
