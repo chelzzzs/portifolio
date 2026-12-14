@@ -56,6 +56,12 @@ export function Hud({ waiting, selection, hovered, onHover, onSelect }: Props) {
           >
             {t(UI.about)}
           </button>
+          <button
+            className={`nav__link nav__link--accent${selection?.kind === "services" ? " is-active" : ""}`}
+            onClick={() => onSelect(selection?.kind === "services" ? null : { kind: "services" })}
+          >
+            {t(UI.services)}
+          </button>
           {profile.links.map((link) => (
             <a key={link.href} className="nav__link nav__link--secondary" href={link.href} target="_blank" rel="noreferrer">
               {link.label}

@@ -71,6 +71,7 @@ export const UI = {
   backToOverview: { pt: "Voltar à visão geral", en: "Back to overview" },
   about: { pt: "Sobre", en: "About" },
   contact: { pt: "Contato", en: "Contact" },
+  services: { pt: "Serviços", en: "Services" },
   language: { pt: "Idioma", en: "Language" },
   hintPointer: { pt: "Clique num planeta para ver o projeto", en: "Click a planet to see the project" },
   hintTouch: { pt: "Toque num planeta", en: "Tap a planet" },

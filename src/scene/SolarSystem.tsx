@@ -12,7 +12,7 @@ import { PlanetBaker, type BakeInput } from "./bake";
 import { KIND_INDEX, Planet } from "./Planet";
 import { TITLE_SETTLED_AT, clamp01, damp, easeInOutCubic, intro, introProgress, sim, tickIntro } from "./sim";
 
-export type Selection = { kind: "project"; id: string } | { kind: "about" } | null;
+export type Selection = { kind: "project"; id: string } | { kind: "about" } | { kind: "services" } | null;
 
 type Bodies = MutableRefObject<Map<string, Object3D>>;
 
@@ -478,6 +478,11 @@ function CameraRig({ selection, bodies, scale }: { selection: Selection; bodies:
       v.focus.set(0, 0, 0);
       v.dir.set(-0.12, 0.2, 1).normalize();
       frame(3.6);
+    } else if (selection?.kind === "services") {
+      // Serviços: a câmera recua e sobe, o sistema vira cenário ao fundo do texto.
+      overview();
+      pos.multiplyScalar(1.55);
+      pos.y += 6;
     } else {
       overview();
       pos.x += pointer.x * 2.2;
