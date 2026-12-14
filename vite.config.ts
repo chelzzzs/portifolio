@@ -6,13 +6,4 @@ export default defineConfig({
   // subpasta (ex.: GitHub Pages em usuario.github.io/nome-do-repo/).
   base: "./",
   plugins: [react()],
-  build: {
-    // Duas páginas: o portfólio (cena 3D) e a página Serviços (texto + céu de estrelas).
-    rollupOptions: {
-      input: {
-        main: "index.html",
-        servicos: "servicos/index.html",
-      },
-    },
-  },
 });
